@@ -51,6 +51,8 @@ func main() {
 	commands.register("agg", handlerFeed)
 	commands.register("addfeed", AddFeedHandler)
 	commands.register("feeds", listFeedsHandler)
+	commands.register("follow", followFeedHandler)
+	commands.register("following", getFollowingFeedsHandler)
 
 	command := command{Name: args[1], Args: args[2:]}
 

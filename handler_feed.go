@@ -34,7 +34,17 @@ func AddFeedHandler(s *state, cmd command) error {
 		return fmt.Errorf("couldn't create feed: %w", err)
 	}
 
-	fmt.Printf("Created feed: %v\n", createdFeed)
+	_, err = s.db.CreateFeedFollow(context.Background(), database.CreateFeedFollowParams{
+		UserID:    user.ID,
+		FeedID:    createdFeed.ID,
+		CreatedAt: time.Now(),
+		UpdatedAt: time.Now(),
+	})
+	if err != nil {
+		return fmt.Errorf("couldn't create feed follow: %w", err)
+	}
+
+	fmt.Printf("Feed '%s' created and followed successfully\n", createdFeed.Name)
 
 	return nil
 }
@@ -45,8 +55,14 @@ func listFeedsHandler(s *state, cmd command) error {
 		return fmt.Errorf("couldn't get feeds: %w", err)
 	}
 
+	if len(feeds) == 0 {
+		fmt.Println("No feeds found")
+		return nil
+	}
+
+	fmt.Printf("Found %d feed(s):\n", len(feeds))
 	for _, feed := range feeds {
-		fmt.Printf("Feed: %s, URL: %s Username:%s\n", feed.Name, feed.Url, feed.Username)
+		fmt.Printf("* %s (%s) - Created by: %s\n", feed.Name, feed.Url, feed.Username)
 	}
 
 	return nil
