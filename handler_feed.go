@@ -8,18 +8,13 @@ import (
 	"github.com/kurai1979/gator/internal/database"
 )
 
-func AddFeedHandler(s *state, cmd command) error {
+func AddFeedHandler(s *state, cmd command, user database.User) error {
 	if len(cmd.Args) < 2 {
 		return fmt.Errorf("invalid number of arguments")
 	}
 
 	feedName := cmd.Args[0]
 	url := cmd.Args[1]
-
-	user, err := s.db.GetUserByName(context.Background(), s.cfg.CurrentUserName)
-	if err != nil {
-		return fmt.Errorf("couldn't find user: %w", err)
-	}
 
 	newFeed := database.CreateFeedParams{
 		UserID:    user.ID,

@@ -8,17 +8,12 @@ import (
 	"github.com/kurai1979/gator/internal/database"
 )
 
-func followFeedHandler(s *state, cmd command) error {
+func followFeedHandler(s *state, cmd command, user database.User) error {
 	if len(cmd.Args) < 1 {
 		return fmt.Errorf("invalid number of arguments")
 	}
 
 	feedUrl := cmd.Args[0]
-
-	user, err := s.db.GetUserByName(context.Background(), s.cfg.CurrentUserName)
-	if err != nil {
-		return fmt.Errorf("couldn't find user: %w", err)
-	}
 
 	feed, err := s.db.GetFeedByUrl(context.Background(), feedUrl)
 	if err != nil {

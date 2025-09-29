@@ -1,21 +1,24 @@
 package main
 
 import (
-	"context"
 	"fmt"
+	"time"
 )
 
-const feed = "https://www.wagslane.dev/index.xml"
-
 func handlerFeed(s *state, cmd command) error {
-
-	feed, err := fetchFeed(context.Background(), feed)
-	if err != nil {
-		return fmt.Errorf("fetch feed error: %w", err)
+	if len(cmd.Args) != 1 {
+		return fmt.Errorf("usage: agg <time_between_reqs>")
 	}
 
-	fmt.Printf("%+v\n", feed)
+	timeBetweenRequests, err := time.ParseDuration(cmd.Args[0])
+	if err != nil {
+		return fmt.Errorf("invalid duration format: %w", err)
+	}
 
-	return nil
+	fmt.Printf("Collecting feeds every %v\n", timeBetweenRequests)
 
+	ticker := time.NewTicker(timeBetweenRequests)
+	for ; ; <-ticker.C {
+		scrapeFeeds(s)
+	}
 }

@@ -49,10 +49,11 @@ func main() {
 	commands.register("reset", handlerReset)
 	commands.register("users", handlerListUsers)
 	commands.register("agg", handlerFeed)
-	commands.register("addfeed", AddFeedHandler)
+	commands.register("addfeed", middlewareLoggedIn(AddFeedHandler))
 	commands.register("feeds", listFeedsHandler)
-	commands.register("follow", followFeedHandler)
+	commands.register("follow", middlewareLoggedIn(followFeedHandler))
 	commands.register("following", getFollowingFeedsHandler)
+	commands.register("unfollow", middlewareLoggedIn(unFollowFeedHandler))
 
 	command := command{Name: args[1], Args: args[2:]}
 
