@@ -54,6 +54,7 @@ func main() {
 	commands.register("follow", middlewareLoggedIn(followFeedHandler))
 	commands.register("following", getFollowingFeedsHandler)
 	commands.register("unfollow", middlewareLoggedIn(unFollowFeedHandler))
+	commands.register("browse", middlewareLoggedIn(browseHandler))
 
 	command := command{Name: args[1], Args: args[2:]}
 
